@@ -1,0 +1,93 @@
+{
+  "manifest_version": 3,
+  "name": "Honest Shuffle for SoundCloud",
+  "version": "1.2.0",
+  "description": "Честный shuffle, очередь, EQ, радио, мой список, скачивание для SoundCloud.",
+  "permissions": ["storage", "downloads", "clipboardWrite", "alarms"],
+  "host_permissions": [
+    "https://soundcloud.com/*",
+    "https://*.soundcloud.com/*",
+    "https://api-v2.soundcloud.com/*",
+    "https://api.soundcloud.com/*",
+    "https://cf-media.sndcdn.com/*",
+    "https://*.sndcdn.com/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://soundcloud.com/*", "https://m.soundcloud.com/*"],
+      "js": ["content/inject-bridge.js"],
+      "run_at": "document_start",
+      "world": "ISOLATED"
+    },
+    {
+      "matches": ["https://soundcloud.com/*", "https://m.soundcloud.com/*"],
+      "js": [
+        "lib/shuffle.js",
+        "lib/sc-api.js",
+        "lib/audio-graph.js",
+        "lib/player.js",
+        "lib/queue.js",
+        "lib/related.js",
+        "lib/filters.js",
+        "lib/export.js",
+        "lib/id3.js",
+        "lib/download.js",
+        "lib/mylist.js",
+        "content/panel.js",
+        "content/content.js"
+      ],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["page/page-bridge.js", "assets/*"],
+      "matches": [
+        "https://soundcloud.com/*",
+        "https://m.soundcloud.com/*",
+        "https://w.soundcloud.com/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "Honest Shuffle",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "commands": {
+    "honest-shuffle": {
+      "suggested_key": {
+        "default": "Alt+Shift+S",
+        "mac": "Alt+Shift+S"
+      },
+      "description": "Run Honest Shuffle on current list"
+    },
+    "download-current": {
+      "suggested_key": {
+        "default": "Alt+Shift+D",
+        "mac": "Alt+Shift+D"
+      },
+      "description": "Download currently playing track"
+    },
+    "copy-link": {
+      "suggested_key": {
+        "default": "Alt+Shift+L",
+        "mac": "Alt+Shift+L"
+      },
+      "description": "Copy direct link to current track"
+    }
+  }
+}
